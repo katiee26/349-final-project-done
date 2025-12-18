@@ -1,0 +1,165 @@
+﻿verbs  <- c("gel","git","ara","yap","bak","al","ver","bil","kal","çık")
+modals <- c("can","must","heard","if","wish","imp")
+tenses <- c("pres","past")
+people <- c("1sg","2sg","3sg","1pl","2pl","3pl")
+
+all_tables <- data.frame()
+for (vi in 1:length(verbs)) {
+  verb <- verbs[vi]
+  for (mi in 1:length(modals)) {
+    modal <- modals[mi]
+    for (ti in 1:length(tenses)) {
+      tense <- tenses[ti]
+      for (pi in 1:length(people)) {
+        person <- people[pi]
+        lv <- ""
+        if (grepl("[aeıioöuü]", verb) == FALSE) {
+          lv <- ""
+        } else {
+          lv <- gsub(".*([aeıioöuü]).*$", "\\1", verb)
+        }
+        aV <- "a"
+        if (lv %in% c("a","ı","o","u")) {
+          aV <- "a"
+        } else {
+          aV <- "e"
+        }
+        iV <- "ı"
+        if (lv %in% c("a","ı")) {
+          iV <- "ı"
+        } else if (lv %in% c("e","i")) {
+          iV <- "i"
+        } else if (lv %in% c("o","u")) {
+          iV <- "u"
+        } else if (lv %in% c("ö","ü")) {
+          iV <- "ü"
+        } else {
+          iV <- "i"
+        }
+        mp <- ""
+        if (modal == "can") {
+          mp <- paste0(aV, "bil")
+        } else if (modal == "must") {
+          mp <- paste0("m", aV, "l", iV)
+        } else if (modal == "heard") {
+          mp <- paste0("m", iV, "ş")
+        } else if (modal == "if") {
+          mp <- paste0("s", aV)
+        } else if (modal == "wish") {
+          mp <- paste0(aV)
+        } else if (modal == "imp") {
+          mp <- ""   
+        }
+        form <- ""
+ if (modal == "imp") {  
+          if (person == "2sg") {
+            form <- verb
+          } else if (person == "2pl") {
+            form <- paste0(verb, iV, "n")
+          } else if (person == "3sg") {
+            form <- paste0(verb, "sin")
+          } else if (person == "3pl") {
+            form <- paste0(verb, "sinler")
+          } else {
+            form <- "-"   
+          }
+        } else {
+          base <- paste0(verb, mp)
+          if (tense == "pres") {
+            lv2 <- ""
+            if (grepl("[aeıioöuü]", base) == FALSE) {
+              lv2 <- ""
+            } else {
+              lv2 <- gsub(".*([aeıioöuü]).*$", "\\1", base)
+            }
+            iV2 <- "ı"
+            if (lv2 %in% c("a","ı")) {
+              iV2 <- "ı"
+            } else if (lv2 %in% c("e","i")) {
+              iV2 <- "i"
+            } else if (lv2 %in% c("o","u")) {
+              iV2 <- "u"
+            } else if (lv2 %in% c("ö","ü")) {
+              iV2 <- "ü"
+            } else {
+              iV2 <- "i"
+            }
+            core <- paste0(base, iV2, "yor")
+            endP <- ""
+            if (person == "1sg") endP <- "um"
+            else if (person == "2sg") endP <- "sun"
+            else if (person == "3sg") endP <- ""
+            else if (person == "1pl") endP <- "uz"
+            else if (person == "2pl") endP <- "sunuz"
+            else if (person == "3pl") endP <- "lar"
+            form <- paste0(core, endP)
+          } else {
+            lv2 <- ""
+            if (grepl("[aeıioöuü]", base) == FALSE) {
+              lv2 <- ""
+            } else {
+              lv2 <- gsub(".*([aeıioöuü]).*$", "\\1", base)
+            }
+
+            iV2 <- "ı"
+            if (lv2 %in% c("a","ı")) {
+              iV2 <- "ı"
+            } else if (lv2 %in% c("e","i")) {
+              iV2 <- "i"
+            } else if (lv2 %in% c("o","u")) {
+              iV2 <- "u"
+            } else if (lv2 %in% c("ö","ü")) {
+              iV2 <- "ü"
+            } else {
+              iV2 <- "i"
+            }
+            core <- paste0(base, "d", iV2)
+            endT <- ""
+            if (person == "1sg") endT <- "m"
+            else if (person == "2sg") endT <- "n"
+            else if (person == "3sg") endT <- ""
+            else if (person == "1pl") endT <- "k"
+            else if (person == "2pl") endT <- "niz"
+            else if (person == "3pl") endT <- "lar"
+
+            form <- paste0(core, endT)
+          }
+        }
+        all_tables <- rbind(
+          all_tables,
+          data.frame(
+            verb = verb,
+            modal = modal,
+            tense = tense,
+            person = person,
+            form = form,
+            stringsAsFactors = FALSE
+          )
+        )
+      }
+    }
+  }
+}
+
+all_tables
+
+
+
+
+
+
+
+
+
+
+write up:
+I started by naming all modals, verbs, tenses and people used in my conjugator. II used for loops to go through each verb, modal, tense and person so that all combinations are generated. I used grepl() to check if a vowel exists and gsub() to extract the last vowel in order to add the suffixes. For the imperative verbs I made it automatically 2nd person or 3rd person and if not, a dash is inserted into the table. Then using rbind I added column names.  made it into a table that had the conjugations for past and present tense in 1st person, 2nd person, and 3rd person singular and plural in past and present tense.
+
+
+
+
+
+
+
+
+link: https://github.com/katiee26/349-final-project-done.git
